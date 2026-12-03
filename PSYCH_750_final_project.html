@@ -279,7 +279,7 @@ window.Quarto = {
 <h1>Setup, Data Exploration, Data Preparation</h1>
 <p>This paper uses the standard data science Python stack including <code>pandas</code>, <code>numpy</code>, <code>seaborn</code>, and <code>matplotlib</code>. We<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> set Seaborn’s context to “talk” for larger, more presentation-friendly fonts.</p>
 <p>First we <code>import pandas as pd</code> for data manipulation and <code>import numpy as np</code> for numerical operations. We then import <code>seaborn</code> and <code>matplotlib.pyplot</code> for data visualization. After that we also import <code>chi2_contingency</code> from <code>scipy.stats</code> for our statistical analysis. From <code>IPython.display</code> we import <code>display</code> and <code>Markdown</code> for better formatted output. We set a random seed with <code>np.random.seed(42)</code> for reproducibility and set the default seaborn context to “talk” with <code>sns.set_context('talk')</code> for larger, more reader-friendly fonts.</p>
-<div id="02b9c285" class="cell" data-execution_count="1">
+<div id="23e49432" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standard data and numeric imports</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -303,7 +303,7 @@ window.Quarto = {
 <p>Data for this analysis comes from the TidyTuesday project <span class="citation" data-cites="tidytuesday2019seattlepets">(<a href="#ref-tidytuesday2019seattlepets" role="doc-biblioref">R4DS Online Learning Community 2019</a>)</span>. The following code loads the Seattle pets dataset from the tidy tuesday repository using a common pattern that involves saving the web address (component parts) as Python strings. The Python strings then pass into <code>pd.read_csv()</code> with the <code>+</code> operator to concatenate the strings and create the full URL. The <code>pd.read_csv()</code> function downloads and reads the data into a pandas DataFrame.</p>
 <p>Also performed by this code is the removal of pets that are not cats or dogs. Passing the <code>df['species'].isin(['Cat', 'Dog'])</code> filter (within the square bracket index notation) to the DataFrame returns only the rows where the species column contains either ‘Cat’ or ‘Dog’. Passing a filter into the square bracket index notation is another common pattern when “filtering” a Pandas DataFrame. Finally the <code>df = df.dropna()</code> removes any rows where the species column is null.</p>
 <p>After drawing a sample of the data with <code>df.sample(frac=0.1)</code>, we report the number of observations and columns in the dataset from the <code>df.shape</code> attribute.</p>
-<div id="d8dac54f" class="cell" data-execution_count="2">
+<div id="d1d33731" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Establish data location as Python strings</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>web <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/"</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> <span class="st">"/rfordatascience/tidytuesday/main/data/2019/2019-03-26/"</span></span>
@@ -620,7 +620,7 @@ Table&nbsp;4: Sample of Seattle Pets Dataset
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Rotate the x-axis labels 45 degrees for better readability</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> ax.set_xticklabels(adoption_counts.index, rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/y9/kvjzwxnj5xd1t04db52v18mh0000gn/T/ipykernel_20105/3255944471.py:19: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+<pre><code>/var/folders/y9/kvjzwxnj5xd1t04db52v18mh0000gn/T/ipykernel_20291/3255944471.py:19: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
   _ = ax.set_xticklabels(adoption_counts.index, rotation=45, ha='right')</code></pre>
 </div>
 <div class="cell-output cell-output-display">
@@ -652,7 +652,7 @@ H_1: \text{Species Choice} = f(\text{Month})
 <p>Two categorical variables, species (cat or dog) and month (January through December), call for a chi-square test of independence. <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a> already counts how many cats and dogs were licensed in each month. The test compares those observed counts to the counts we would expect if species had nothing to do with month. A large gap between observed and expected counts is evidence against the null hypothesis in <a href="#eq-null" class="quarto-xref">Equation&nbsp;1</a>, and a small gap means we cannot reject it. The chi2 test statistic measures the size of the gap between observed and expected counts in a standardized way.</p>
 <p>The p-value then tells us the probability of observing a gap this large (or larger) if the null hypothesis were true. A small p-value (typically less than 0.05) indicates that the observed data are unlikely under the null hypothesis, leading us to reject the null hypothesis in favor of the alternative.</p>
 <p>To build output that updates automatically when the data change, we use Python code to perform the chi-square test and format the results into a natural language summary. The code first tests if <code>p_value</code> is greater than or equal to 0.05, and if so, it sets <code>nhst_result</code> to a string that states the p-value is greater than the conventional significance level of 0.05 and that we have no evidence to reject the null hypothesis. If the p-value is less than 0.05, it sets <code>nhst_result</code> to a string that states the p-value is less than the conventional significance level of 0.05 and that we have evidence to reject the null hypothesis. The manuscript then uses inline code that then renders that result.</p>
-<div id="339090a5" class="cell" data-execution_count="8">
+<div id="847d8e7c" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform chi-square test of independence</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>x2, p_value, degf, _ <span class="op">=</span> chi2_contingency(pd.crosstab(df[<span class="st">'species'</span>], df[<span class="st">'month'</span>]))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -676,7 +676,7 @@ H_1: \text{Species Choice} = f(\text{Month})
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>To further develop the discussion and narrative first extract the key values we want to highlight. We also use another conditional to populate <code>finding</code>, <code>spread_note</code>, and <code>implication</code> variables with text that is conditional on the test result and that will be used to write the discussion.</p>
-<div id="1a8c64a7" class="cell" data-execution_count="9">
+<div id="a1ca9b43" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull values used in the discussion text from the analysis above</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate totals</span></span>
@@ -831,7 +831,7 @@ Seattle Information Technology. 2026. <em>Open Data</em>. <a href="https://www.s
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mdeng47\.github\.io\/final-project\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
